@@ -1,0 +1,17 @@
+# Python dependencies for CodCat
+
+# Core dependencies
+openai>=1.0.0
+httpx>=0.24.0
+
+# Git operations
+gitpython>=3.1.0
+
+# CLI and output formatting
+rich>=13.0.0
+click>=8.0.0
+
+# Optional: for development
+# pytest>=7.0.0
+# black>=23.0.0
+# isort>=5.0.0

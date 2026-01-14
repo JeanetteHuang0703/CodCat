@@ -1,0 +1,27 @@
+{
+    "llm": {
+        "api_key": "YOUR_API_KEY_HERE",
+        "model": "gpt-4",
+        "base_url": "https://api.openai.com/v1",
+        "temperature": 0.7,
+        "max_tokens": 4096
+    },
+    "analysis": {
+        "consensus_keywords": [
+            "consensus", "pbft", "raft", "paxos", "bft", "hotstuff",
+            "tendermint", "pow", "pos", "dpos", "validator", "proposer",
+            "block", "vote", "commit", "prepare", "finality", "epoch",
+            "clique", "ethash", "beacon", "casper"
+        ],
+        "consensus_dirs": [
+            "consensus", "core/consensus", "eth/consensus",
+            "protocol/consensus", "chain/consensus"
+        ],
+        "code_extensions": [".go", ".rs", ".py", ".js", ".ts", ".sol", ".java"],
+        "exclude_dirs": ["vendor", "node_modules", "test", "tests", "mock", "mocks", ".git", "testdata", "testing", "testutil"]
+    },
+    "output": {
+        "report_dir": "./reports",
+        "save_json": true
+    }
+}

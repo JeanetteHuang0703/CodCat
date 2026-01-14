@@ -1,0 +1,1471 @@
+{
+  "repo_path": "/home/yue/CodCat/repos/aptos-core",
+  "consensus_root": "consensus",
+  "analysis_path": "/home/yue/CodCat/repos/aptos-core/consensus",
+  "analysis_time": "2026-01-14T17:20:03.245209",
+  "directory_analysis": {
+    "total_directories": 41,
+    "directory_tree": "├── consensus-types/\n│   ├── src/\n│   │   ├── pipeline/\n│   │   │   ├── commit_decision.rs\n│   │   │   ├── commit_vote.rs\n│   │   │   └── mod.rs\n│   │   ├── block.rs\n│   │   ├── block_data.rs\n│   │   ├── block_retrieval.rs\n│   │   ├── block_test.rs\n│   │   ├── block_test_utils.rs\n│   │   ├── common.rs\n│   │   ├── epoch_retrieval.rs\n│   │   ├── lib.rs\n│   │   ├── opt_block_data.rs\n│   │   ├── opt_proposal_msg.rs\n│   │   ├── order_vote.rs\n│   │   ├── order_vote_msg.rs\n│   │   ├── order_vote_proposal.rs\n│   │   ├── payload.rs\n│   │   ├── payload_pull_params.rs\n│   │   ├── pipelined_block.rs\n│   │   ├── proof_of_store.rs\n│   │   ├── proposal_ext.rs\n│   │   ├── proposal_msg.rs\n│   │   ├── quorum_cert.rs\n│   │   ├── randomness.rs\n│   │   ├── request_response.rs\n│   │   ├── round_timeout.rs\n│   │   ├── safety_data.rs\n│   │   └── ... (更多文件)\n│   └── Cargo.toml\n├── safety-rules/\n│   ├── benches/\n│   │   └── safety_rules.rs\n│   ├── src/\n│   │   ├── consensus_state.rs\n│   │   ├── counters.rs\n│   │   ├── error.rs\n│   │   ├── fuzzing_utils.rs\n│   │   ├── lib.rs\n│   │   ├── local_client.rs\n│   │   ├── logging.rs\n│   │   ├── persistent_safety_storage.rs\n│   │   ├── process.rs\n│   │   ├── remote_service.rs\n│   │   ├── safety_rules.rs\n│   │   ├── safety_rules_2chain.rs\n│   │   ├── safety_rules_manager.rs\n│   │   ├── serializer.rs\n│   │   ├── t_safety_rules.rs\n│   │   ├── test_utils.rs\n│   │   └── thread.rs\n│   └── Cargo.toml\n├── src/\n│   ├── block_storage/\n│   │   ├── execution_pool/\n│   │   │   ├── block_window_test.rs\n│   │   │   ├── common_test.rs\n│   │   │   ├── mod.rs\n│   │   │   └── target_block_retrieval_test.rs\n│   │   ├── block_store.rs\n│   │   ├── block_store_test.rs\n│   │   ├── block_tree.rs\n│   │   ├── mod.rs\n│   │   ├── pending_blocks.rs\n│   │   ├── sync_manager.rs\n│   │   └── tracing.rs\n│   ├── consensus_observer/\n│   │   ├── common/\n│   │   │   ├── error.rs\n│   │   │   ├── logging.rs\n│   │   │   ├── metrics.rs\n│   │   │   └── mod.rs\n│   │   ├── network/\n│   │   │   ├── mod.rs\n│   │   │   ├── network_events.rs\n│   │   │   ├── network_handler.rs\n│   │   │   ├── observer_client.rs\n│   │   │   └── observer_message.rs\n│   │   ├── observer/\n│   │   │   ├── block_data.rs\n│   │   │   ├── consensus_observer.rs\n│   │   │   ├── epoch_state.rs\n│   │   │   ├── execution_pool.rs\n│   │   │   ├── fallback_manager.rs\n│   │   │   ├── mod.rs\n│   │   │   ├── ordered_blocks.rs\n│   │   │   ├── payload_store.rs\n│   │   │   ├── pending_blocks.rs\n│   │   │   ├── state_sync_manager.rs\n│   │   │   ├── subscription.rs\n│   │   │   ├── subscription_manager.rs\n│   │   │   └── subscription_utils.rs\n│   │   ├── publisher/\n│   │   │   ├── consensus_publisher.rs\n│   │   │   └── mod.rs\n│   │   └── mod.rs\n│   ├── consensusdb/\n│   │   ├── schema/\n│   │   │   ├── block/\n│   │   │   │   ├── mod.rs\n│   │   │   │   └── test.rs\n│   │   │   ├── dag/\n│   │   │   │   └── mod.rs\n│   │   │   ├── quorum_certificate/\n│   │   │   │   ├── mod.rs\n│   │   │   │   └── test.rs\n│   │   │   ├── single_entry/\n│   │   │   │   ├── mod.rs\n│   │   │   │   └── test.rs\n│   │   │   └── mod.rs\n│   │   ├── consensusdb_test.rs\n│   │   └── mod.rs\n│   ├── dag/\n│   │   ├── anchor_election/\n│   │   │   ├── leader_reputation_adapter.rs\n│   │   │   ├── mod.rs\n│   │   │   └── round_robin.rs\n│   │   ├── health/\n│   │   │   ├── backoff.rs\n│   │   │   ├── chain_health.rs\n│   │   │   ├── mod.rs\n│   │   │   └── pipeline_health.rs\n│   │   ├── observability/\n│   │   │   ├── counters.rs\n│   │   │   ├── logging.rs\n│   │   │   ├── mod.rs\n│   │   │   └── tracing.rs\n│   │   ├── adapter.rs\n│   │   ├── bootstrap.rs\n│   │   ├── commit_signer.rs\n│   │   ├── dag_driver.rs\n│   │   ├── dag_fetcher.rs\n│   │   ├── dag_handler.rs\n│   │   ├── dag_network.rs\n│   │   ├── dag_state_sync.rs\n│   │   ├── dag_store.rs\n│   │   ├── errors.rs\n│   │   ├── mod.rs\n│   │   ├── order_rule.rs\n│   │   ├── rb_handler.rs\n│   │   ├── round_state.rs\n│   │   ├── storage.rs\n│   │   └── types.rs\n│   ├── liveness/\n│   │   ├── cached_proposer_election.rs\n│   │   ├── cached_proposer_election_test.rs\n│   │   ├── leader_reputation.rs\n│   │   ├── leader_reputation_test.rs\n│   │   ├── mod.rs\n│   │   ├── proposal_generator.rs\n│   │   ├── proposal_generator_test.rs\n│   │   ├── proposal_status_tracker.rs\n│   │   ├── proposer_election.rs\n│   │   ├── rotating_proposer_election.rs\n│   │   ├── rotating_proposer_test.rs\n│   │   ├── round_proposer_election.rs\n│   │   ├── round_proposer_test.rs\n│   │   ├── round_state.rs\n│   │   ├── round_state_test.rs\n│   │   ├── unequivocal_proposer_election.rs\n│   │   └── unequivocal_proposer_election_test.rs\n│   ├── payload_client/\n│   │   ├── user/\n│   │   │   ├── mod.rs\n│   │   │   └── quorum_store_client.rs\n│   │   ├── mixed.rs\n│   │   ├── mod.rs\n│   │   └── validator.rs\n│   ├── payload_manager/\n│   │   ├── co_payload_manager.rs\n│   │   ├── direct_mempool_payload_manager.rs\n│   │   ├── mod.rs\n│   │   └── quorum_store_payload_manager.rs\n│   ├── pipeline/\n│   │   ├── buffer.rs\n│   │   ├── buffer_item.rs\n│   │   ├── buffer_manager.rs\n│   │   ├── commit_reliable_broadcast.rs\n│   │   ├── decoupled_execution_utils.rs\n│   │   ├── decryption_pipeline_builder.rs\n│   │   ├── errors.rs\n│   │   ├── execution_client.rs\n│   │   ├── execution_phase.rs\n│   │   ├── execution_schedule_phase.rs\n│   │   ├── execution_wait_phase.rs\n│   │   ├── hashable.rs\n│   │   ├── linkedlist.rs\n│   │   ├── mod.rs\n│   │   ├── persisting_phase.rs\n│   │   ├── pipeline_builder.rs\n│   │   ├── pipeline_phase.rs\n│   │   └── signing_phase.rs\n│   ├── quorum_store/\n│   │   ├── batch_coordinator.rs\n│   │   ├── batch_generator.rs\n│   │   ├── batch_proof_queue.rs\n│   │   ├── batch_requester.rs\n│   │   ├── batch_store.rs\n│   │   ├── counters.rs\n│   │   ├── direct_mempool_quorum_store.rs\n│   │   ├── mod.rs\n│   │   ├── network_listener.rs\n│   │   ├── proof_coordinator.rs\n│   │   ├── proof_manager.rs\n│   │   ├── quorum_store_builder.rs\n│   │   ├── quorum_store_coordinator.rs\n│   │   ├── quorum_store_db.rs\n│   │   ├── schema.rs\n│   │   ├── tracing.rs\n│   │   ├── types.rs\n│   │   └── utils.rs\n│   ├── rand/\n│   │   ├── dkg/\n│   │   │   └── mod.rs\n│   │   ├── rand_gen/\n│   │   │   ├── storage/\n│   │   │   │   ├── db.rs\n│   │   │   │   ├── in_memory.rs\n│   │   │   │   ├── interface.rs\n│   │   │   │   ├── mod.rs\n│   │   │   │   └── schema.rs\n│   │   │   ├── aug_data_store.rs\n│   │   │   ├── block_queue.rs\n│   │   │   ├── mod.rs\n│   │   │   ├── network_messages.rs\n│   │   │   ├── rand_manager.rs\n│   │   │   ├── rand_store.rs\n│   │   │   ├── reliable_broadcast_state.rs\n│   │   │   ├── test_utils.rs\n│   │   │   └── types.rs\n│   │   ├── secret_sharing/\n│   │   │   ├── block_queue.rs\n│   │   │   ├── mod.rs\n│   │   │   ├── network_messages.rs\n│   │   │   ├── reliable_broadcast_state.rs\n│   │   │   ├── secret_share_manager.rs\n│   │   │   ├── secret_share_store.rs\n│   │   │   └── types.rs\n│   │   └── mod.rs\n│   ├── round_manager_tests/\n│   │   ├── consensus_test.rs\n│   │   ├── mod.rs\n│   │   ├── opt_proposal_test.rs\n│   │   ├── txn_filter_proposal_test.rs\n│   │   └── vtxn_on_proposal_test.rs\n│   ├── test_utils/\n│   │   ├── mock_execution_client.rs\n│   │   ├── mock_payload_manager.rs\n│   │   ├── mock_quorum_store_sender.rs\n│   │   ├── mock_state_computer.rs\n│   │   ├── mock_storage.rs\n│   │   └── mod.rs\n│   ├── transaction_shuffler/\n│   │   ├── use_case_aware/\n│   │   │   ├── delayed_queue.rs\n│   │   │   ├── iterator.rs\n│   │   │   ├── mod.rs\n│   │   │   ├── types.rs\n│   │   │   └── utils.rs\n│   │   └── mod.rs\n│   ├── twins/\n│   │   ├── basic_twins_test.rs\n│   │   ├── mod.rs\n│   │   └── twins_node.rs\n│   ├── util/\n│   │   ├── db_tool.rs\n│   │   ├── mock_time_service.rs\n│   │   ├── mod.rs\n│   │   └── time_service.rs\n│   ├── block_preparer.rs\n│   ├── consensus_provider.rs\n│   ├── counters.rs\n│   ├── epoch_manager.rs\n│   ├── error.rs\n│   ├── lib.rs\n│   ├── logging.rs\n│   ├── metrics_safety_rules.rs\n│   ├── network.rs\n│   ├── network_interface.rs\n│   └── ... (更多文件)\n├── Cargo.toml\n└── README.md",
+    "all_directories": [
+      "safety-rules",
+      "consensus-types",
+      "src",
+      "safety-rules/benches",
+      "safety-rules/src",
+      "consensus-types/src",
+      "consensus-types/src/pipeline",
+      "src/pipeline",
+      "src/consensusdb",
+      "src/quorum_store",
+      "src/dag",
+      "src/block_storage",
+      "src/payload_client",
+      "src/twins",
+      "src/liveness",
+      "src/transaction_shuffler",
+      "src/util",
+      "src/payload_manager",
+      "src/consensus_observer",
+      "src/round_manager_tests",
+      "src/test_utils",
+      "src/rand",
+      "src/consensusdb/schema",
+      "src/consensusdb/schema/quorum_certificate",
+      "src/consensusdb/schema/block",
+      "src/consensusdb/schema/dag",
+      "src/consensusdb/schema/single_entry",
+      "src/dag/observability",
+      "src/dag/health",
+      "src/dag/anchor_election",
+      "src/block_storage/execution_pool",
+      "src/payload_client/user",
+      "src/transaction_shuffler/use_case_aware",
+      "src/consensus_observer/network",
+      "src/consensus_observer/common",
+      "src/consensus_observer/publisher",
+      "src/consensus_observer/observer",
+      "src/rand/dkg",
+      "src/rand/rand_gen",
+      "src/rand/secret_sharing",
+      "src/rand/rand_gen/storage"
+    ]
+  },
+  "depth_analysis": {
+    "max_directory_depth": 4,
+    "max_nesting_depth": 15,
+    "avg_nesting_depth": 5.28,
+    "deepest_files": [
+      {
+        "path": "src/dag/dag_handler.rs",
+        "depth": 15
+      },
+      {
+        "path": "src/quorum_store/batch_proof_queue.rs",
+        "depth": 13
+      },
+      {
+        "path": "src/consensus_observer/publisher/consensus_publisher.rs",
+        "depth": 13
+      },
+      {
+        "path": "src/rand/rand_gen/rand_manager.rs",
+        "depth": 13
+      },
+      {
+        "path": "src/quorum_store/batch_generator.rs",
+        "depth": 12
+      },
+      {
+        "path": "src/dag/order_rule.rs",
+        "depth": 12
+      },
+      {
+        "path": "src/liveness/proposal_generator.rs",
+        "depth": 12
+      },
+      {
+        "path": "consensus-types/src/block_data.rs",
+        "depth": 11
+      },
+      {
+        "path": "src/network.rs",
+        "depth": 11
+      },
+      {
+        "path": "src/pipeline/buffer_manager.rs",
+        "depth": 11
+      }
+    ],
+    "depth_distribution": {
+      "7": 34,
+      "4": 31,
+      "2": 19,
+      "3": 30,
+      "6": 29,
+      "5": 40,
+      "9": 8,
+      "1": 26,
+      "10": 8,
+      "8": 19,
+      "11": 7,
+      "13": 3,
+      "12": 3,
+      "15": 1
+    },
+    "total_files_analyzed": 258
+  },
+  "loc_analysis": {
+    "total_loc": 62327,
+    "loc_by_language": {
+      "Rust": 62327
+    },
+    "loc_by_directory": {
+      "src": 53420,
+      "consensus-types": 6552,
+      "safety-rules": 2355
+    },
+    "all_files": [
+      {
+        "path": "src/round_manager.rs",
+        "loc": 1953,
+        "language": "Rust"
+      },
+      {
+        "path": "src/epoch_manager.rs",
+        "loc": 1817,
+        "language": "Rust"
+      },
+      {
+        "path": "src/round_manager_tests/consensus_test.rs",
+        "loc": 1680,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/network/observer_message.rs",
+        "loc": 1487,
+        "language": "Rust"
+      },
+      {
+        "path": "src/counters.rs",
+        "loc": 1125,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/pipeline_builder.rs",
+        "loc": 1080,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/consensus_observer.rs",
+        "loc": 1028,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/subscription_utils.rs",
+        "loc": 974,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/subscription_manager.rs",
+        "loc": 963,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/pending_blocks.rs",
+        "loc": 888,
+        "language": "Rust"
+      },
+      {
+        "path": "src/network.rs",
+        "loc": 877,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/counters.rs",
+        "loc": 868,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/buffer_manager.rs",
+        "loc": 857,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/types.rs",
+        "loc": 819,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/sync_manager.rs",
+        "loc": 794,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/payload_store.rs",
+        "loc": 788,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/common.rs",
+        "loc": 783,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/batch_proof_queue.rs",
+        "loc": 774,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/proposal_generator.rs",
+        "loc": 754,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/block_store.rs",
+        "loc": 733,
+        "language": "Rust"
+      },
+      {
+        "path": "src/network_tests.rs",
+        "loc": 726,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/execution_client.rs",
+        "loc": 724,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/bootstrap.rs",
+        "loc": 711,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/leader_reputation.rs",
+        "loc": 698,
+        "language": "Rust"
+      },
+      {
+        "path": "src/round_manager_tests/mod.rs",
+        "loc": 695,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/buffer_item.rs",
+        "loc": 680,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pending_votes.rs",
+        "loc": 662,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/subscription.rs",
+        "loc": 658,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/batch_store.rs",
+        "loc": 641,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/leader_reputation_test.rs",
+        "loc": 633,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/network/network_handler.rs",
+        "loc": 623,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_manager/quorum_store_payload_manager.rs",
+        "loc": 605,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/proof_of_store.rs",
+        "loc": 593,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/block_data.rs",
+        "loc": 578,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/types.rs",
+        "loc": 571,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/block.rs",
+        "loc": 565,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/ordered_blocks.rs",
+        "loc": 553,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/batch_generator.rs",
+        "loc": 514,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/rand_store.rs",
+        "loc": 514,
+        "language": "Rust"
+      },
+      {
+        "path": "src/persistent_liveness_storage.rs",
+        "loc": 510,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/dag_store.rs",
+        "loc": 483,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/pipelined_block.rs",
+        "loc": 475,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/publisher/consensus_publisher.rs",
+        "loc": 473,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/block_tree.rs",
+        "loc": 462,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/proof_coordinator.rs",
+        "loc": 459,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/rand_manager.rs",
+        "loc": 446,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/payload.rs",
+        "loc": 440,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/quorum_store_builder.rs",
+        "loc": 438,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/types.rs",
+        "loc": 425,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/safety_rules.rs",
+        "loc": 414,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/timeout_2chain.rs",
+        "loc": 396,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_shuffler/use_case_aware/delayed_queue.rs",
+        "loc": 396,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/block_store_test.rs",
+        "loc": 395,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/adapter.rs",
+        "loc": 386,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/dag_fetcher.rs",
+        "loc": 385,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/block_data.rs",
+        "loc": 379,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/fallback_manager.rs",
+        "loc": 371,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/dag_driver.rs",
+        "loc": 359,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/secret_share_manager.rs",
+        "loc": 350,
+        "language": "Rust"
+      },
+      {
+        "path": "src/round_manager_tests/vtxn_on_proposal_test.rs",
+        "loc": 342,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/fuzzing_utils.rs",
+        "loc": 311,
+        "language": "Rust"
+      },
+      {
+        "path": "src/test_utils/mod.rs",
+        "loc": 304,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pending_order_votes.rs",
+        "loc": 303,
+        "language": "Rust"
+      },
+      {
+        "path": "src/txn_hash_and_authenticator_deduper.rs",
+        "loc": 302,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/proof_manager.rs",
+        "loc": 302,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/dag_state_sync.rs",
+        "loc": 292,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/block_test.rs",
+        "loc": 280,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/secret_share_store.rs",
+        "loc": 276,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/round_state.rs",
+        "loc": 275,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/dag_handler.rs",
+        "loc": 274,
+        "language": "Rust"
+      },
+      {
+        "path": "src/test_utils/mock_storage.rs",
+        "loc": 272,
+        "language": "Rust"
+      },
+      {
+        "path": "src/round_manager_tests/opt_proposal_test.rs",
+        "loc": 270,
+        "language": "Rust"
+      },
+      {
+        "path": "src/twins/twins_node.rs",
+        "loc": 262,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_client/mixed.rs",
+        "loc": 258,
+        "language": "Rust"
+      },
+      {
+        "path": "src/metrics_safety_rules.rs",
+        "loc": 249,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/block_retrieval.rs",
+        "loc": 244,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/batch_coordinator.rs",
+        "loc": 241,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/linkedlist.rs",
+        "loc": 240,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/test_utils.rs",
+        "loc": 237,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/opt_proposal_msg.rs",
+        "loc": 236,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/state_sync_manager.rs",
+        "loc": 236,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/execution_pool/block_window_test.rs",
+        "loc": 234,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/execution_pool/target_block_retrieval_test.rs",
+        "loc": 231,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/common/metrics.rs",
+        "loc": 231,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/execution_pool/common_test.rs",
+        "loc": 229,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/rb_handler.rs",
+        "loc": 227,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/persistent_safety_storage.rs",
+        "loc": 224,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/order_rule.rs",
+        "loc": 220,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/block_test_utils.rs",
+        "loc": 217,
+        "language": "Rust"
+      },
+      {
+        "path": "src/round_manager_fuzzing.rs",
+        "loc": 212,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/utils.rs",
+        "loc": 211,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/proposal_generator_test.rs",
+        "loc": 209,
+        "language": "Rust"
+      },
+      {
+        "path": "src/round_manager_tests/txn_filter_proposal_test.rs",
+        "loc": 208,
+        "language": "Rust"
+      },
+      {
+        "path": "src/state_computer.rs",
+        "loc": 202,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/quorum_store_db.rs",
+        "loc": 201,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/epoch_state.rs",
+        "loc": 201,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/network/observer_client.rs",
+        "loc": 196,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/proposal_status_tracker.rs",
+        "loc": 190,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/buffer.rs",
+        "loc": 185,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/block_queue.rs",
+        "loc": 185,
+        "language": "Rust"
+      },
+      {
+        "path": "src/twins/basic_twins_test.rs",
+        "loc": 183,
+        "language": "Rust"
+      },
+      {
+        "path": "src/test_utils/mock_execution_client.rs",
+        "loc": 181,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/sync_info.rs",
+        "loc": 180,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_provider.rs",
+        "loc": 179,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/mod.rs",
+        "loc": 177,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/dag_network.rs",
+        "loc": 173,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/round_state.rs",
+        "loc": 172,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/utils.rs",
+        "loc": 169,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/serializer.rs",
+        "loc": 168,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/safety_rules_2chain.rs",
+        "loc": 167,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/batch_requester.rs",
+        "loc": 167,
+        "language": "Rust"
+      },
+      {
+        "path": "src/network_interface.rs",
+        "loc": 165,
+        "language": "Rust"
+      },
+      {
+        "path": "src/recovery_manager.rs",
+        "loc": 161,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/safety_rules_manager.rs",
+        "loc": 154,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/direct_mempool_quorum_store.rs",
+        "loc": 152,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/benches/safety_rules.rs",
+        "loc": 151,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/round_timeout.rs",
+        "loc": 147,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/quorum_store_coordinator.rs",
+        "loc": 145,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/commit_reliable_broadcast.rs",
+        "loc": 140,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/anchor_election/leader_reputation_adapter.rs",
+        "loc": 139,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/reliable_broadcast_state.rs",
+        "loc": 136,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/quorum_cert.rs",
+        "loc": 135,
+        "language": "Rust"
+      },
+      {
+        "path": "src/util/db_tool.rs",
+        "loc": 133,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pending_votes_test.rs",
+        "loc": 131,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/round_state_test.rs",
+        "loc": 131,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/vote.rs",
+        "loc": 127,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/decryption_pipeline_builder.rs",
+        "loc": 127,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/proposal_msg.rs",
+        "loc": 125,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_preparer.rs",
+        "loc": 125,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/decoupled_execution_utils.rs",
+        "loc": 122,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_client/user/quorum_store_client.rs",
+        "loc": 122,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/pending_blocks.rs",
+        "loc": 120,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/opt_block_data.rs",
+        "loc": 118,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/aug_data_store.rs",
+        "loc": 118,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/block_queue.rs",
+        "loc": 116,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/network_messages.rs",
+        "loc": 109,
+        "language": "Rust"
+      },
+      {
+        "path": "src/util/mock_time_service.rs",
+        "loc": 107,
+        "language": "Rust"
+      },
+      {
+        "path": "src/util/time_service.rs",
+        "loc": 105,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/wrapped_ledger_info.rs",
+        "loc": 103,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/network/network_events.rs",
+        "loc": 103,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/network_listener.rs",
+        "loc": 102,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/storage/db.rs",
+        "loc": 100,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_manager/co_payload_manager.rs",
+        "loc": 99,
+        "language": "Rust"
+      },
+      {
+        "path": "src/test_utils/mock_quorum_store_sender.rs",
+        "loc": 97,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/pipeline_phase.rs",
+        "loc": 91,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/consensusdb_test.rs",
+        "loc": 90,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/pipeline/commit_vote.rs",
+        "loc": 89,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/unequivocal_proposer_election_test.rs",
+        "loc": 85,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/types.rs",
+        "loc": 85,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/vote_proposal.rs",
+        "loc": 83,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/payload_pull_params.rs",
+        "loc": 82,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/network_messages.rs",
+        "loc": 82,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_shuffler/mod.rs",
+        "loc": 80,
+        "language": "Rust"
+      },
+      {
+        "path": "src/txn_notifier.rs",
+        "loc": 79,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_manager/direct_mempool_payload_manager.rs",
+        "loc": 79,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/signing_phase.rs",
+        "loc": 78,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/schema.rs",
+        "loc": 78,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/logging.rs",
+        "loc": 77,
+        "language": "Rust"
+      },
+      {
+        "path": "src/error.rs",
+        "loc": 76,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/health/chain_health.rs",
+        "loc": 76,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/dag/mod.rs",
+        "loc": 72,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/order_vote.rs",
+        "loc": 71,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/health/backoff.rs",
+        "loc": 71,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/storage/schema.rs",
+        "loc": 71,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/local_client.rs",
+        "loc": 70,
+        "language": "Rust"
+      },
+      {
+        "path": "src/logging.rs",
+        "loc": 70,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/unequivocal_proposer_election.rs",
+        "loc": 70,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/remote_service.rs",
+        "loc": 67,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/execution_phase.rs",
+        "loc": 67,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/proposal_ext.rs",
+        "loc": 66,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_client/validator.rs",
+        "loc": 66,
+        "language": "Rust"
+      },
+      {
+        "path": "src/lib.rs",
+        "loc": 65,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/health/pipeline_health.rs",
+        "loc": 65,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/storage/in_memory.rs",
+        "loc": 65,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/vote_data.rs",
+        "loc": 63,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_shuffler/use_case_aware/mod.rs",
+        "loc": 63,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/persisting_phase.rs",
+        "loc": 62,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/execution_schedule_phase.rs",
+        "loc": 61,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_shuffler/use_case_aware/iterator.rs",
+        "loc": 60,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/vote_msg.rs",
+        "loc": 59,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/consensus_state.rs",
+        "loc": 58,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/error.rs",
+        "loc": 58,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/test_utils.rs",
+        "loc": 58,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/proposer_election.rs",
+        "loc": 57,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/process.rs",
+        "loc": 56,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/observability/counters.rs",
+        "loc": 56,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/safety_data.rs",
+        "loc": 55,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/order_vote_msg.rs",
+        "loc": 55,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_client/user/mod.rs",
+        "loc": 54,
+        "language": "Rust"
+      },
+      {
+        "path": "src/test_utils/mock_state_computer.rs",
+        "loc": 54,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/reliable_broadcast_state.rs",
+        "loc": 54,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/cached_proposer_election_test.rs",
+        "loc": 53,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/tracing.rs",
+        "loc": 52,
+        "language": "Rust"
+      },
+      {
+        "path": "src/test_utils/mock_payload_manager.rs",
+        "loc": 52,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/cached_proposer_election.rs",
+        "loc": 51,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/storage.rs",
+        "loc": 49,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/errors.rs",
+        "loc": 47,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/counters.rs",
+        "loc": 46,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/pipeline/commit_decision.rs",
+        "loc": 44,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/single_entry/mod.rs",
+        "loc": 43,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/common/logging.rs",
+        "loc": 43,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/execution_pool.rs",
+        "loc": 43,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/execution_wait_phase.rs",
+        "loc": 40,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/t_safety_rules.rs",
+        "loc": 38,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/request_response.rs",
+        "loc": 37,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/rotating_proposer_test.rs",
+        "loc": 37,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/common/error.rs",
+        "loc": 37,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/observability/logging.rs",
+        "loc": 36,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/mod.rs",
+        "loc": 36,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/thread.rs",
+        "loc": 35,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/order_vote_proposal.rs",
+        "loc": 35,
+        "language": "Rust"
+      },
+      {
+        "path": "src/state_replication.rs",
+        "loc": 33,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_shuffler/use_case_aware/utils.rs",
+        "loc": 31,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_manager/mod.rs",
+        "loc": 31,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/lib.rs",
+        "loc": 30,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/mod.rs",
+        "loc": 28,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/observability/tracing.rs",
+        "loc": 28,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/quorum_certificate/mod.rs",
+        "loc": 27,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/block/mod.rs",
+        "loc": 27,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/tracing.rs",
+        "loc": 26,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/mod.rs",
+        "loc": 25,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/commit_signer.rs",
+        "loc": 25,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/anchor_election/round_robin.rs",
+        "loc": 25,
+        "language": "Rust"
+      },
+      {
+        "path": "safety-rules/src/lib.rs",
+        "loc": 24,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_deduper.rs",
+        "loc": 24,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/round_proposer_test.rs",
+        "loc": 24,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/rotating_proposer_election.rs",
+        "loc": 23,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/round_proposer_election.rs",
+        "loc": 23,
+        "language": "Rust"
+      },
+      {
+        "path": "src/util/mod.rs",
+        "loc": 22,
+        "language": "Rust"
+      },
+      {
+        "path": "src/quorum_store/mod.rs",
+        "loc": 18,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/storage/interface.rs",
+        "loc": 17,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/mod.rs",
+        "loc": 16,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/epoch_retrieval.rs",
+        "loc": 15,
+        "language": "Rust"
+      },
+      {
+        "path": "src/liveness/mod.rs",
+        "loc": 15,
+        "language": "Rust"
+      },
+      {
+        "path": "src/payload_client/mod.rs",
+        "loc": 14,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/anchor_election/mod.rs",
+        "loc": 13,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/randomness.rs",
+        "loc": 12,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/observer/mod.rs",
+        "loc": 12,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/errors.rs",
+        "loc": 9,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/mod.rs",
+        "loc": 9,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/quorum_certificate/test.rs",
+        "loc": 8,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/health/mod.rs",
+        "loc": 8,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/block/test.rs",
+        "loc": 7,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensusdb/schema/single_entry/test.rs",
+        "loc": 6,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/secret_sharing/mod.rs",
+        "loc": 6,
+        "language": "Rust"
+      },
+      {
+        "path": "src/pipeline/hashable.rs",
+        "loc": 4,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/mod.rs",
+        "loc": 4,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/network/mod.rs",
+        "loc": 4,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/rand_gen/storage/mod.rs",
+        "loc": 4,
+        "language": "Rust"
+      },
+      {
+        "path": "src/dag/observability/mod.rs",
+        "loc": 3,
+        "language": "Rust"
+      },
+      {
+        "path": "src/block_storage/execution_pool/mod.rs",
+        "loc": 3,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/common/mod.rs",
+        "loc": 3,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/mod.rs",
+        "loc": 3,
+        "language": "Rust"
+      },
+      {
+        "path": "consensus-types/src/pipeline/mod.rs",
+        "loc": 2,
+        "language": "Rust"
+      },
+      {
+        "path": "src/twins/mod.rs",
+        "loc": 2,
+        "language": "Rust"
+      },
+      {
+        "path": "src/transaction_shuffler/use_case_aware/types.rs",
+        "loc": 2,
+        "language": "Rust"
+      },
+      {
+        "path": "src/consensus_observer/publisher/mod.rs",
+        "loc": 1,
+        "language": "Rust"
+      },
+      {
+        "path": "src/rand/dkg/mod.rs",
+        "loc": 0,
+        "language": "Rust"
+      }
+    ],
+    "file_count": 258,
+    "primary_language": "Rust"
+  },
+  "consensus_analysis": {
+    "project_type": "unknown",
+    "consensus_root": "consensus",
+    "consensus_algorithm": "Proof of Stake",
+    "key_files": [
+      {
+        "path": "src/consensus_provider.rs",
+        "summary": "// Copyright (c) Aptos Foundation // Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE"
+      },
+      {
+        "path": "safety-rules/src/consensus_state.rs",
+        "summary": "// Copyright (c) Aptos Foundation // Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE /// Public representation"
+      },
+      {
+        "path": "src/consensus_observer/publisher/consensus_publisher.rs",
+        "summary": "// Copyright (c) Aptos Foundation // Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE"
+      },
+      {
+        "path": "src/consensus_observer/observer/consensus_observer.rs",
+        "summary": "// Copyright (c) Aptos Foundation // Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE"
+      },
+      {
+        "path": "src/payload_client/validator.rs",
+        "summary": "// Copyright (c) Aptos Foundation // Licensed pursuant to the Innovation-Enabling Source Code License, available at https://github.com/aptos-labs/aptos-core/blob/main/LICENSE"
+      }
+    ],
+    "interfaces": [],
+    "entry_points": [],
+    "config_files": [
+      {
+        "path": "Cargo.toml",
+        "type": ".toml"
+      },
+      {
+        "path": "safety-rules/Cargo.toml",
+        "type": ".toml"
+      },
+      {
+        "path": "consensus-types/Cargo.toml",
+        "type": ".toml"
+      },
+      {
+        "path": "consensus-types/src/payload_pull_params.rs",
+        "type": ".rs"
+      }
+    ],
+    "log_locations": []
+  },
+  "llm_analysis": "# Aptos 共识模块深度分析与改造指南\n\n## 1. 共识模块架构分析\n\n### 当前共识算法\n通过代码分析，该项目使用的是 **DiemBFT (HotStuff 变体)**，具有以下特征：\n- 采用三阶段提交协议 (Prepare → Pre-commit → Commit)\n- 支持 pipelined 执行\n- 集成 DAG 共识作为备选路径\n- 使用 Quorum Store 进行 Mempool 优化\n\n### 核心组件架构图\n\n```\n┌─────────────────────────────┐\n│        共识核心层            │\n│  ┌─────────────────────┐    │\n│  │  RoundManager       │    │ ←─ 共识事件总控\n│  │  EpochManager       │    │ ←─ 纪元管理\n│  └─────────────────────┘    │\n├─────────────────────────────┤\n│        安全规则层            │\n│  ┌─────────────────────┐    │\n│  │  SafetyRules        │    │ ←─ 签名/投票验证\n│  │  SafetyRules2Chain  │    │\n│  └─────────────────────┘    │\n├─────────────────────────────┤\n│        共识类型层            │\n│  ┌─────────────────────┐    │\n│  │  consensus-types/   │    │ ←─ 数据结构定义\n│  └─────────────────────┘    │\n├─────────────────────────────┤\n│        存储层               │\n│  ┌─────────────────────┐    │\n│  │  BlockStorage       │    │ ←─ 区块存储\n│  │  ConsensusDB        │    │ ←─ 持久化存储\n│  └─────────────────────┘    │\n└─────────────────────────────┘\n```\n\n### 关键数据流\n1. **提案流程**: ProposalGenerator → RoundManager → SafetyRules → BlockStore\n2. **投票流程**: PendingVotes → VoteReception → QuorumCert → CommitDecision\n3. **同步流程**: SyncManager → StateSync → BlockRetrieval\n\n## 2. 共识替换指南（以HotStuff为例）\n\n### 需要修改的核心目录\n```\n需要深度修改的目录：\n├── src/\n│   ├── dag/                    ← 需要完全替换或重构\n│   ├── liveness/               ← 选举机制需重写\n│   ├── pipeline/               ← 三阶段流水线需适配\n│   ├── round_manager.rs        ← 核心逻辑需重写\n│   └── epoch_manager.rs        ← 纪元切换逻辑需调整\n├── consensus-types/\n│   ├── src/pipeline/           ← 阶段消息类型需重新定义\n│   ├── block.rs               ← 区块结构需适配\n│   └── quorum_cert.rs         ← QC结构需修改\n└── safety-rules/\n    └── src/safety_rules.rs    ← 安全规则需重写\n```\n\n### 核心替换文件清单\n\n#### Phase 1: 数据结构替换\n1. **共识消息类型** (`consensus-types/src/pipeline/`)\n   ```rust\n   // 新文件: hotstuff_types.rs\n   pub struct HotStuffProposal {\n       pub block: Block,\n       pub high_qc: QuorumCert,\n       pub signature: bls12381::Signature,\n   }\n   \n   pub struct HotStuffVote {\n       pub block_hash: HashValue,\n       pub round: Round,\n       pub step: HotStuffStep, // Prepare/PreCommit/Commit\n   }\n   ```\n\n2. **区块结构** (`consensus-types/src/block.rs`)\n   ```rust\n   // 需要添加 HotStuff 特定字段\n   pub struct Block {\n       // 现有字段...\n       pub view_number: u64,    // HotStuff视图号\n       pub parent_view: u64,    // 父区块视图号\n   }\n   ```\n\n#### Phase 2: 核心逻辑替换\n1. **共识驱动** (`src/dag/dag_driver.rs` → `src/hotstuff/driver.rs`)\n   ```rust\n   impl HotStuffDriver {\n       async fn process_new_view(&mut self, view: u64) -> Result<()> {\n           // 新视图处理逻辑\n       }\n       \n       async fn process_proposal(&mut self, proposal: HotStuffProposal) -> Result<()> {\n           // 三阶段处理逻辑\n       }\n   }\n   ```\n\n2. **投票收集器** (`src/pending_votes.rs` → `src/hotstuff/vote_aggregator.rs`)\n   ```rust\n   impl VoteAggregator {\n       fn add_vote(&mut self, vote: HotStuffVote) -> Option<QuorumCert> {\n           // 按阶段聚合投票\n       }\n   }\n   ```\n\n#### Phase 3: 接口适配\n需要实现的核心 trait：\n\n```rust\n// 文件: src/hotstuff/consensus_provider.rs\npub trait ConsensusProvider {\n    async fn start(&mut self) -> Result<()>;\n    async fn stop(&mut self) -> Result<()>;\n    fn author(&self) -> Author;\n}\n\n// 适配器实现\npub struct HotStuffProvider {\n    driver: HotStuffDriver,\n    network: NetworkSender,\n}\n```\n\n### 替换步骤\n\n```bash\n# Step 1: 备份原代码\ncp -r consensus/ consensus-backup-$(date +%Y%m%d)\n\n# Step 2: 创建新目录结构\nmkdir -p src/hotstuff\nmkdir consensus-types/src/hotstuff\n\n# Step 3: 逐步替换（按优先级）\n1. 先替换数据结构（2天）\n2. 再替换共识核心（5天）\n3. 最后调整网络层（2天）\n```\n\n## 3. 共识参数调整指南\n\n### 配置文件位置\n主要配置在 `config/src/config/consensus_config.rs`：\n\n```rust\npub struct ConsensusConfig {\n    pub max_pruned_blocks_in_mem: usize,  // 内存中保留的区块数\n    pub round_initial_timeout_ms: u64,    // 初始超时时间\n    pub round_timeout_backoff_exponent_base: f64,  // 超时回退指数\n    pub quorum_store_pull_timeout_ms: u64,  // Quorum Store拉取超时\n    pub intra_consensus_channel_buffer_size: usize,  // 通道缓冲区大小\n}\n```\n\n### 关键参数调整示例\n\n#### 调整出块时间\n```rust\n// 文件: src/liveness/proposal_generator.rs\nimpl ProposalGenerator {\n    pub fn new(\n        author: Author,\n        block_store: Arc<BlockStore>,\n        time_service: Arc<dyn TimeService>,\n        max_block_size: u64,\n        min_block_time_ms: u64,  // ← 调整这个值\n    ) -> Self {\n        Self {\n            min_block_time_ms: 250,  // 改为更短/更长\n            ..Default::default()\n        }\n    }\n}\n```\n\n#### 调整验证者数量\n```rust\n// 文件: src/epoch_manager.rs\nimpl EpochManager {\n    fn start_epoch(&mut self, epoch_state: EpochState) {\n        let validator_verifier = epoch_state.verifier;\n        // 这里可以动态调整验证者集合\n        assert!(validator_verifier.len() >= 4, \"需要至少4个验证者\");\n    }\n}\n```\n\n### 运行时参数调整\n通过 admin 接口动态调整：\n\n```bash\n# 查看当前配置\ncurl http://localhost:9101/metrics | grep consensus\n\n# 动态调整（需要实现admin接口）\ncurl -X POST http://localhost:9101/consensus/config \\\n  -d '{\"round_timeout_ms\": 1000}'\n```\n\n## 4. 日志修订指南\n\n### 日志模块位置\n```\n日志相关文件：\n├── src/counters.rs                    ← 指标计数器\n├── consensus-types/src/common.rs      ← 通用日志\n├── src/dag/observability/logging.rs   ← DAG特定日志\n└── safety-rules/src/logging.rs        ← 安全规则日志\n```\n\n### 添加调试日志步骤\n\n#### 1. 在关键位置添加日志\n```rust\n// 文件: src/round_manager.rs\nuse tracing::{debug, info, warn};\n\nimpl RoundManager {\n    async fn process_proposal(&mut self, proposal: ProposalMsg) -> Result<()> {\n        debug!(\n            proposal_hash = %proposal.block().id(),\n            round = proposal.round(),\n            \"开始处理提案\"\n        );\n        \n        // ... 处理逻辑\n        \n        info!(\n            proposal_hash = %proposal.block().id(),\n            qc_hash = %proposal.block().quorum_cert().certified_block().id(),\n            \"提案验证通过，准备投票\"\n        );\n        \n        Ok(())\n    }\n}\n```\n\n#### 2. 配置日志级别\n```rust\n// 文件: src/logging.rs\npub fn init_consensus_logger() {\n    let filter = EnvFilter::try_from_default_env()\n        .unwrap_or_else(|_| \"consensus=debug,hotstuff=trace\".into());\n    \n    tracing_subscriber::fmt()\n        .with_env_filter(filter)\n        .init();\n}\n```\n\n#### 3. 关键日志记录点\n```rust\n// 需要重点监控的事件\nenum ConsensusEvent {\n    NewProposal(BlockId, Round),\n    VoteSent(BlockId, Round),\n    QuorumCertFormed(BlockId, Round),\n    CommitDecision(BlockId, Round),\n    Timeout(Round),\n    EpochChange(u64),\n}\n```\n\n### 性能日志优化\n```rust\n// 文件: src/counters.rs\npub static PROPOSAL_PROCESS_DURATION: Histogram = \n    register_histogram!(\"consensus_proposal_process_duration\", \"Proposal处理耗时\");\n\n// 使用示例\nlet timer = PROPOSAL_PROCESS_DURATION.start_timer();\n// ... 处理逻辑\ntimer.observe_duration();\n```\n\n## 5. Step-by-Step 修订指南\n\n### 场景1：替换为PBFT算法\n\n```bash\n# Day 1: 环境准备\ngit checkout -b feature/pbft-consensus\ncargo check  # 确保环境正常\n\n# Day 2-3: 数据结构改造\n# 1. 创建 consensus-types/src/pbft/\nmkdir consensus-types/src/pbft\n# 2. 定义PBFT消息类型\n# 3. 修改block.rs添加视图号\n\n# Day 4-7: 核心算法实现\n# 1. 实现三阶段协议 (Pre-prepare → Prepare → Commit)\n# 2. 实现视图变更协议\n# 3. 集成检查点机制\n\n# Day 8-9: 测试验证\ncargo test -p consensus --test pbft_tests\n./scripts/consensus_stress_test.sh\n\n# Day 10: 代码审查与合并\n```\n\n### 场景2：调整共识参数\n\n```bash\n# Step 1: 定位配置文件\nfind . -name \"*.rs\" -exec grep -l \"round.*timeout\" {} \\;\n\n# Step 2: 修改参数\n# 编辑 src/liveness/round_state.rs\nconst ROUND_TIMEOUT_MS: u64 = 3000;  // 改为1秒\n\n# Step 3: 验证修改\ncargo test -p consensus --test round_manager_tests\ncargo run --bin consensus -- --config config/validator.yaml\n\n# Step 4: 性能测试\n./scripts/bench/run_consensus_bench.sh\n```\n\n### 场景3：增强调试日志\n\n```diff\n--- a/src/round_manager.rs\n+++ b/src/round_manager.rs\n@@ -120,7 +120,10 @@ impl RoundManager {\n         let block = proposal.take_block();\n+        debug!(\n+            \"Received proposal: block_id={}, round={}, author={}\",\n+            block.id(), block.round(), block.author()\n+        );\n         let block_time = duration_since_epoch();\n         counters::PROPOSAL_PROCESSING_TIME.observe_duration(block_time);\n```\n\n### 注意事项清单\n\n1. **状态兼容性**\n   - 修改数据结构时确保序列化兼容\n   - 使用 `#[serde(default)]` 处理新字段\n\n2. **并发安全**\n   - 所有共享状态必须使用 `Arc<Mutex<>>` 或 `Arc<RwLock<>>`\n   - 避免死锁：按固定顺序获取锁\n\n3. **测试覆盖**\n   - 每个修改必须配套单元测试\n   - 运行 `cargo test --release` 确保无回归\n\n4. **性能影响**\n   - 使用 `cargo bench` 评估性能变化\n   - 关注 `counters.rs` 中的关键指标\n\n5. **文档更新**\n   - 更新 `specifications/consensus/README.md`\n   - 添加版本迁移指南"
+}
